@@ -26,11 +26,8 @@
     [Parameter]
     public int InitialCount { get; set; }
 
-    [Parameter]
-    public int IncrementAmount { get; set; } = 1;
-
     private void IncrementCount()
     {
-        currentCount+= IncrementAmount;
+        currentCount++;
     }
 }
