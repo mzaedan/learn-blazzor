@@ -9,53 +9,43 @@
 <p role="status">Current count: @currentCount</p>
 
 <button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
-<Mybutton OnClick="IncrementCount" class="btn btn-success">Mybutton</Mybutton>
 
-<div class="mt-3">
-    <label class="form-label">Change Event:</label>
-    <input @onchange="onChange" />
-    <p>@textChangeEvent</p>
-</div>
 
-<div class="mt-3">
-    <label class="form-label">Input Event:</label>
-    <input @oninput="onInput" />
-    <p>@textInputEvent</p>
-</div>
-
-<div style="background-color:rgb(140, 214, 238)" @onmouseover="MouseOver" @onmouseout="MouseOut">
-    <p>@divText</p>
+<div class ="mt-3">
+    <input @bind="text" @bind:event="oninput" @bind:after="search">
+    <button @onclick="ketikaDiKlik">Clear</button>
+    <p>@text</p>
+    <p>@searchResult</p>
 </div>
 
 
 @code {
     private int currentCount = 0;
-    string textChangeEvent = "";
-    string textInputEvent = "";
-    string divText ="Mouse Out";
+
+    string text = "";
+
+    string searchResult = "";
 
     private void IncrementCount()
     {
         currentCount++;
     }
 
-    private void onChange(ChangeEventArgs e)
+    private void OnChange(ChangeEventArgs args)
     {
-        textChangeEvent = (string?)e.Value ?? "";
+        text = (string)args.Value!;
     }
 
-    private void onInput(ChangeEventArgs e)
+    private void ketikaDiKlik(MouseEventArgs args)
     {
-        textInputEvent = (string?)e.Value ?? "";
+        text = "";
+        searchResult = "";
     }
 
-    private void MouseOver()
+    async Task search()
     {
-        divText = "Mouse Over";
-    }
-
-    private void MouseOut()
-    {
-        divText = "Mouse Out";
+        searchResult = "Searching...";
+        await Task.Delay(2000);
+        searchResult = $"Found {Random.Shared.Next(1, 100)} results!";
     }
 }
